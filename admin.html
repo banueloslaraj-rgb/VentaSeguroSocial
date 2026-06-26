@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Panel Administrativo - Seguro Social</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet" />
+    
+    <!-- Supabase CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    
+    <!-- CSS del panel -->
+    <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+
+<div class="app-container" id="app">
+
+    <!-- ===== LOGIN ===== -->
+    <div id="loginContainer">
+        <div class="login-box">
+            <div class="login-header">
+                <div class="login-badge">🔐 Panel Administrativo</div>
+                <h2>Iniciar Sesión</h2>
+                <p>Accede al sistema de gestión de clientes</p>
+            </div>
+            <form id="loginForm" class="login-form">
+                <div class="form-group">
+                    <label>Correo electrónico</label>
+                    <input type="email" id="loginEmail" placeholder="admin@segurosocial.com" required />
+                </div>
+                <div class="form-group">
+                    <label>Contraseña</label>
+                    <input type="password" id="loginPassword" placeholder="••••••••" required />
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">
+                    <span>Iniciar sesión</span>
+                    <span>→</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===== PANEL PRINCIPAL (oculto hasta login) ===== -->
+    <div id="panelContainer" style="display:none;">
+
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-left">
+                <h1>📋 <span>Panel de</span> Clientes</h1>
+                <span class="header-subtitle">Gestión de seguros sociales</span>
+            </div>
+            <div class="header-actions">
+                <button class="btn btn-success" onclick="abrirModalCliente()">
+                    <span>+</span> Nuevo Cliente
+                </button>
+                <button class="btn btn-outline" onclick="cerrarSesion()">
+                    <span>🚪</span> Cerrar sesión
+                </button>
+            </div>
+        </header>
+
+        <!-- Estadísticas -->
+        <section class="stats-grid" id="statsGrid">
+            <div class="stat-card">
+                <div class="stat-icon">👥</div>
+                <div class="stat-content">
+                    <div class="stat-number" id="totalClientes">0</div>
+                    <div class="stat-label">Total Clientes</div>
+                </div>
+            </div>
+            <div class="stat-card stat-vigente">
+                <div class="stat-icon">✅</div>
+                <div class="stat-content">
+                    <div class="stat-number" id="clientesVigentes">0</div>
+                    <div class="stat-label">Vigentes</div>
+                    <span class="badge-status badge-vigente">Activos</span>
+                </div>
+            </div>
+            <div class="stat-card stat-vencido">
+                <div class="stat-icon">❌</div>
+                <div class="stat-content">
+                    <div class="stat-number" id="clientesVencidos">0</div>
+                    <div class="stat-label">Vencidos</div>
+                    <span class="badge-status badge-vencido">Inactivos</span>
+                </div>
+            </div>
+            <div class="stat-card stat-ingresos">
+                <div class="stat-icon">💰</div>
+                <div class="stat-content">
+                    <div class="stat-number" id="pagosMes">$0</div>
+                    <div class="stat-label">Ingresos este mes</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Barra de herramientas -->
+        <div class="toolbar">
+            <h3>Lista de clientes</h3>
+            <div class="toolbar-actions">
+                <div class="search-wrapper">
+                    <input type="text" id="searchInput" placeholder="🔍 Buscar cliente..." onkeyup="filtrarClientes()" />
+                </div>
+                <select id="filtroStatus" onchange="filtrarClientes()">
+                    <option value="todos">📊 Todos</option>
+                    <option value="vigente">✅ Vigentes</option>
+                    <option value="vencido">❌ Vencidos</option>
+                    <option value="pendiente">⏳ Pendientes</option>
+                </select>
+                <button class="btn btn-primary btn-sm" onclick="cargarDatos()">
+                    🔄 Actualizar
+                </button>
+            </div>
+        </div>
+
+        <!-- Tabla de clientes -->
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>📱 Teléfono</th>
+                        <th>✉️ Email</th>
+                        <th>🆔 NSS</th>
+                        <th>📅 Próximo pago</th>
+                        <th>🔄 Periodicidad</th>
+                        <th>💰 Monto</th>
+                        <th>📊 Estado</th>
+                        <th>⚙️ Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="clientesTableBody">
+                    <!-- Se llena con JavaScript -->
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            <p>© 2024 Seguro Social - Panel Administrativo</p>
+            <p>Conectado como: <strong id="usuarioEmail">admin@segurosocial.com</strong></p>
+        </footer>
+    </div>
+</div>
+
+<!-- ===== MODAL DE CLIENTE ===== -->
+<div class="modal-overlay" id="modalCliente">
+    <div class="modal">
+        <div class="modal-header">
+            <h2 id="modalTitle">Nuevo Cliente</h2>
+            <button class="modal-close" onclick="cerrarModal()">×</button>
+        </div>
+        <form id="clienteForm">
+            <input type="hidden" id="clienteId" />
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label>📱 Teléfono *</label>
+                    <input type="tel" id="cTelefono" required placeholder="55 1234 5678" />
+                </div>
+                <div class="form-group">
+                    <label>✉️ Correo electrónico</label>
+                    <input type="email" id="cEmail" placeholder="cliente@email.com" />
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>🆔 NSS</label>
+                    <input type="text" id="cNss" placeholder="1234 56 78901" />
+                </div>
+                <div class="form-group">
+                    <label>💰 Monto de pago ($)</label>
+                    <input type="number" id="cMonto" placeholder="500.00" step="0.01" />
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>🔄 Periodicidad</label>
+                    <select id="cPeriodicidad">
+                        <option value="mensual">Mensual</option>
+                        <option value="anual">Anual</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>📅 Próximo pago</label>
+                    <input type="date" id="cProximoPago" />
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>📊 Estado</label>
+                    <select id="cEstado">
+                        <option value="true">✅ Vigente</option>
+                        <option value="false">❌ Vencido</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>👤 Nombre (opcional)</label>
+                    <input type="text" id="cNombre" placeholder="Nombre del cliente" />
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>📝 Observaciones</label>
+                <textarea id="cObservaciones" placeholder="Notas adicionales..."></textarea>
+            </div>
+
+            <div class="modal-actions">
+                <button type="button" class="btn btn-outline" onclick="cerrarModal()">Cancelar</button>
+                <button type="submit" class="btn btn-primary">
+                    <span>💾</span> Guardar
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- ===== MODAL DE WHATSAPP ===== -->
+<div class="modal-overlay" id="modalWhatsApp">
+    <div class="modal modal-sm">
+        <div class="modal-header">
+            <h2>💬 Enviar WhatsApp</h2>
+            <button class="modal-close" onclick="cerrarModalWhatsApp()">×</button>
+        </div>
+        <div class="modal-body">
+            <div class="form-group">
+                <label>Seleccionar plantilla</label>
+                <select id="waPlantilla" onchange="previsualizarMensaje()">
+                    <option value="pago_recibido">✅ Pago recibido</option>
+                    <option value="pago_pendiente">⚠️ Pago pendiente</option>
+                    <option value="vigencia_caduca">⏰ Vigencia próxima a caducar</option>
+                    <option value="bienvenida">👋 Bienvenida</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Previsualización del mensaje</label>
+                <div class="mensaje-preview" id="waPreview">
+                    El mensaje se mostrará aquí
+                </div>
+            </div>
+        </div>
+        <div class="modal-actions">
+            <button type="button" class="btn btn-outline" onclick="cerrarModalWhatsApp()">Cancelar</button>
+            <button type="button" class="btn btn-whatsapp" onclick="enviarWhatsAppConfirmado()">
+                <span>📤</span> Enviar ahora
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- ===== TOAST ===== -->
+<div class="toast" id="toast"></div>
+
+<!-- ===== JAVASCRIPT ===== -->
+<script src="admin.js"></script>
+
+</body>
+</html>

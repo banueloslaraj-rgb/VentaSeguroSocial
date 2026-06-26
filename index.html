@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Registro Seguro Social</title>
+    <!-- Fuente profesional -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet" />
+    <style>
+        /* ===== RESET Y BASE ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f4f7fc;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 1rem;
+        }
+
+        /* ===== TARJETA PRINCIPAL ===== */
+        .card {
+            max-width: 720px;
+            width: 100%;
+            background: #ffffff;
+            border-radius: 32px;
+            padding: 2.5rem 2.8rem;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+            transition: box-shadow 0.2s ease;
+            position: relative;
+        }
+
+        .card:hover {
+            box-shadow: 0 30px 60px -12px rgba(0, 20, 40, 0.20);
+        }
+
+        /* ===== ENCABEZADO ===== */
+        .header {
+            margin-bottom: 2.2rem;
+            text-align: center;
+        }
+
+        .header .badge {
+            display: inline-block;
+            background: #eef3ff;
+            color: #1a4c8a;
+            font-weight: 600;
+            font-size: 0.7rem;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            padding: 0.3rem 1rem;
+            border-radius: 100px;
+            margin-bottom: 0.75rem;
+        }
+
+        .header h1 {
+            font-size: 1.9rem;
+            font-weight: 700;
+            color: #0b1e33;
+            letter-spacing: -0.5px;
+        }
+
+        .header h1 span {
+            color: #1a5fb0;
+        }
+
+        .header p {
+            color: #5b6f87;
+            font-size: 0.95rem;
+            margin-top: 0.3rem;
+        }
+
+        /* ===== BOTÓN DE AYUDA WHATSAPP ===== */
+        .whatsapp-help {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.6rem;
+            background: #f0f8f0;
+            border: 1.5px solid #25d366;
+            color: #075e54;
+            padding: 0.7rem 1.5rem;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            font-family: 'Inter', sans-serif;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            text-decoration: none;
+            width: fit-content;
+            margin: 0 auto 1.8rem auto;
+            box-shadow: 0 4px 12px rgba(37, 211, 102, 0.15);
+        }
+
+        .whatsapp-help:hover {
+            background: #25d366;
+            color: white;
+            transform: scale(1.03);
+            box-shadow: 0 8px 24px rgba(37, 211, 102, 0.30);
+            border-color: #25d366;
+        }
+
+        .whatsapp-help svg {
+            width: 22px;
+            height: 22px;
+            fill: currentColor;
+            flex-shrink: 0;
+        }
+
+        .whatsapp-help .icon-wa {
+            display: flex;
+            align-items: center;
+        }
+
+        .whatsapp-help .label {
+            letter-spacing: 0.2px;
+        }
+
+        .whatsapp-help .badge-wa {
+            background: #25d366;
+            color: white;
+            font-size: 0.6rem;
+            font-weight: 700;
+            padding: 0.15rem 0.6rem;
+            border-radius: 40px;
+            text-transform: uppercase;
+            margin-left: 0.2rem;
+        }
+
+        /* ===== FORMULARIO ===== */
+        .form-group {
+            margin-bottom: 1.6rem;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: #1e2f44;
+            margin-bottom: 0.4rem;
+        }
+
+        label .required {
+            color: #c92a2a;
+            margin-left: 2px;
+        }
+
+        label .hint {
+            font-weight: 400;
+            color: #7a8aa0;
+            font-size: 0.8rem;
+            margin-left: 0.3rem;
+        }
+
+        input[type="text"],
+        input[type="tel"],
+        input[type="file"] {
+            width: 100%;
+            padding: 0.85rem 1rem;
+            font-size: 1rem;
+            font-family: 'Inter', sans-serif;
+            border: 1.5px solid #dce3ec;
+            border-radius: 16px;
+            background: #fafcff;
+            transition: 0.2s ease;
+            color: #0b1e33;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #1a5fb0;
+            background: #ffffff;
+            box-shadow: 0 0 0 4px rgba(26, 95, 176, 0.10);
+        }
+
+        input::placeholder {
+            color: #a8b8ce;
+            font-weight: 400;
+        }
+
+        /* ===== CHECKBOX PERSONALIZADO ===== */
+        .checkbox-group {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            background: #f7faff;
+            padding: 1rem 1.2rem;
+            border-radius: 16px;
+            border: 1.5px solid #e6edf6;
+            cursor: pointer;
+            transition: 0.2s ease;
+        }
+
+        .checkbox-group:hover {
+            background: #f0f6ff;
+            border-color: #b6cbe5;
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            margin-top: 2px;
+            accent-color: #1a5fb0;
+            flex-shrink: 0;
+            cursor: pointer;
+        }
+
+        .checkbox-group label {
+            font-weight: 500;
+            color: #1e2f44;
+            cursor: pointer;
+            margin-bottom: 0;
+        }
+
+        .checkbox-group .sub {
+            display: block;
+            font-weight: 400;
+            font-size: 0.85rem;
+            color: #5b6f87;
+            margin-top: 2px;
+        }
+
+        /* ===== CAMPO NSS (se oculta/muestra) ===== */
+        .nss-field {
+            transition: all 0.25s ease;
+            overflow: hidden;
+            max-height: 120px;
+            opacity: 1;
+            margin-top: 0.2rem;
+        }
+
+        .nss-field.hidden {
+            max-height: 0;
+            opacity: 0;
+            margin-top: 0;
+            pointer-events: none;
+        }
+
+        /* ===== ÁREA DE SUBIDA DE INE ===== */
+        .upload-area {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .upload-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .upload-row label {
+            min-width: 100px;
+            font-weight: 500;
+            color: #1e2f44;
+            margin-bottom: 0;
+        }
+
+        .upload-row input[type="file"] {
+            flex: 1;
+            padding: 0.6rem 0.8rem;
+            background: #f7faff;
+            border: 1.5px dashed #bccfe3;
+            border-radius: 14px;
+            cursor: pointer;
+        }
+
+        .upload-row input[type="file"]:hover {
+            background: #f0f6ff;
+            border-color: #1a5fb0;
+        }
+
+        .file-hint {
+            font-size: 0.75rem;
+            color: #7a8aa0;
+            margin-left: 0.2rem;
+        }
+
+        /* ===== BOTÓN ENVIAR ===== */
+        .btn-submit {
+            width: 100%;
+            padding: 1rem;
+            background: #0b2a4a;
+            color: white;
+            font-weight: 700;
+            font-size: 1.1rem;
+            font-family: 'Inter', sans-serif;
+            border: none;
+            border-radius: 60px;
+            cursor: pointer;
+            transition: 0.2s ease;
+            margin-top: 0.8rem;
+            letter-spacing: 0.3px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .btn-submit:hover {
+            background: #1a4c8a;
+            transform: scale(1.01);
+            box-shadow: 0 12px 24px -8px rgba(11, 42, 74, 0.25);
+        }
+
+        .btn-submit:active {
+            transform: scale(0.98);
+        }
+
+        /* ===== MENSAJES ===== */
+        .message {
+            margin-top: 1.2rem;
+            padding: 1rem 1.2rem;
+            border-radius: 14px;
+            font-weight: 500;
+            display: none;
+        }
+
+        .message.success {
+            display: block;
+            background: #e3f5eb;
+            color: #0f5c3a;
+            border: 1px solid #b0dfc9;
+        }
+
+        .message.error {
+            display: block;
+            background: #ffe8e8;
+            color: #a13131;
+            border: 1px solid #f5c2c2;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 600px) {
+            .card {
+                padding: 1.8rem 1.2rem;
+            }
+
+            .header h1 {
+                font-size: 1.5rem;
+            }
+
+            .upload-row {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 0.3rem;
+            }
+
+            .upload-row label {
+                min-width: auto;
+            }
+
+            .checkbox-group {
+                padding: 0.8rem 1rem;
+            }
+
+            .whatsapp-help {
+                font-size: 0.85rem;
+                padding: 0.6rem 1.2rem;
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+
+    <!-- ===== ENCABEZADO ===== -->
+    <div class="header">
+        <div class="badge">🔐 Registro seguro</div>
+        <h1>Alta de <span>Seguro Social</span></h1>
+        <p>Completa tus datos para iniciar tu trámite</p>
+    </div>
+
+    <!-- ===== BOTÓN WHATSAPP (AYUDA) ===== -->
+    <a href="https://wa.me/523111063251?text=Hola%2C%20necesito%20ayuda%20con%20mi%20registro%20de%20Seguro%20Social" 
+       target="_blank" 
+       class="whatsapp-help" 
+       title="Chatea con nosotros por WhatsApp">
+        <span class="icon-wa">
+            <!-- Ícono SVG de WhatsApp -->
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+            </svg>
+        </span>
+        <span class="label">¿Necesitas ayuda? <span class="badge-wa">Chat</span></span>
+    </a>
+
+    <!-- ===== FORMULARIO ===== -->
+    <form id="registroForm">
+
+        <!-- Teléfono -->
+        <div class="form-group">
+            <label for="telefono">Número de teléfono <span class="required">*</span></label>
+            <input type="tel" id="telefono" placeholder="Ej. 55 1234 5678" required />
+        </div>
+
+        <!-- Checkbox: ¿Conoces tu NSS? -->
+        <div class="form-group">
+            <div class="checkbox-group" id="checkboxContainer">
+                <input type="checkbox" id="conoceNSS" />
+                <label for="conoceNSS">
+                    Sí, conozco mi Número de Seguro Social
+                    <span class="sub">Marca esta casilla si ya tienes tu NSS</span>
+                </label>
+            </div>
+        </div>
+
+        <!-- Campo NSS (se oculta/muestra) -->
+        <div class="form-group nss-field" id="nssField">
+            <label for="nss">Número de Seguro Social (NSS) <span class="required">*</span></label>
+            <input type="text" id="nss" placeholder="Ej. 1234 56 78901" />
+            <small style="color:#7a8aa0;font-size:0.75rem;">Obligatorio si marcaste la casilla</small>
+        </div>
+
+        <!-- Subida de INE (ambos lados) -->
+        <div class="form-group">
+            <label>Identificación oficial (INE) <span class="required">*</span></label>
+            <div class="upload-area">
+                <div class="upload-row">
+                    <label for="ineFrente">Frente</label>
+                    <input type="file" id="ineFrente" accept="image/*,.pdf" required />
+                    <span class="file-hint">JPG, PNG o PDF</span>
+                </div>
+                <div class="upload-row">
+                    <label for="ineReverso">Reverso</label>
+                    <input type="file" id="ineReverso" accept="image/*,.pdf" required />
+                    <span class="file-hint">JPG, PNG o PDF</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Botón enviar -->
+        <button type="submit" class="btn-submit">
+            <span>Enviar registro</span>
+            <span>→</span>
+        </button>
+    </form>
+
+    <!-- Mensaje de respuesta -->
+    <div id="mensaje" class="message"></div>
+
+</div>
+
+<!-- ===== JAVASCRIPT ===== -->
+<script>
+    (function() {
+        const form = document.getElementById('registroForm');
+        const conoceNSS = document.getElementById('conoceNSS');
+        const nssField = document.getElementById('nssField');
+        const nssInput = document.getElementById('nss');
+        const mensaje = document.getElementById('mensaje');
+
+        // ---- 1. Mostrar/ocultar campo NSS ----
+        conoceNSS.addEventListener('change', function() {
+            if (this.checked) {
+                nssField.classList.remove('hidden');
+                nssInput.setAttribute('required', 'required');
+            } else {
+                nssField.classList.add('hidden');
+                nssInput.removeAttribute('required');
+                nssInput.value = '';  // limpia el campo al ocultarlo
+            }
+        });
+
+        // ---- 2. Validar y enviar (simulación) ----
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            // Limpiar mensaje previo
+            mensaje.className = 'message';
+            mensaje.style.display = 'none';
+
+            // --- Validaciones ---
+
+            // Teléfono
+            const telefono = document.getElementById('telefono').value.trim();
+            if (telefono === '') {
+                mostrarMensaje('error', 'Por favor, ingresa un número de teléfono.');
+                return;
+            }
+
+            // Si marcó que conoce NSS, debe llenarlo
+            if (conoceNSS.checked) {
+                const nss = nssInput.value.trim();
+                if (nss === '') {
+                    mostrarMensaje('error', 'Indica tu Número de Seguro Social o desmarca la casilla si es tu primera vez.');
+                    return;
+                }
+                // Validación básica de NSS (11 dígitos con espacios opcionales)
+                const nssLimpio = nss.replace(/\s/g, '');
+                if (!/^\d{11}$/.test(nssLimpio)) {
+                    mostrarMensaje('error', 'El NSS debe tener 11 dígitos (puedes usar espacios).');
+                    return;
+                }
+            }
+
+            // INE: ambos archivos
+            const frente = document.getElementById('ineFrente');
+            const reverso = document.getElementById('ineReverso');
+
+            if (frente.files.length === 0) {
+                mostrarMensaje('error', 'Sube la foto/escaneo del FRENTE de tu INE.');
+                return;
+            }
+            if (reverso.files.length === 0) {
+                mostrarMensaje('error', 'Sube la foto/escaneo del REVERSO de tu INE.');
+                return;
+            }
+
+            // --- Simulación de envío exitoso ---
+            mostrarMensaje('success', '✅ Registro recibido. En breve nos pondremos en contacto contigo.');
+
+            // (Opcional) resetear formulario
+            // form.reset();
+            // nssField.classList.add('hidden');
+            // conoceNSS.checked = false;
+        });
+
+        // ---- Función auxiliar para mensajes ----
+        function mostrarMensaje(tipo, texto) {
+            mensaje.className = 'message ' + tipo;
+            mensaje.textContent = texto;
+            mensaje.style.display = 'block';
+            // Scroll suave hacia el mensaje
+            mensaje.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        // ---- Inicializar: si el checkbox no está marcado, ocultar campo NSS ----
+        if (!conoceNSS.checked) {
+            nssField.classList.add('hidden');
+            nssInput.removeAttribute('required');
+        }
+
+    })();
+</script>
+
+</body>
+</html>
